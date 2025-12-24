@@ -29,7 +29,7 @@ Add this provider to your Terraform configuration:
 terraform {
   required_providers {
     metaplane = {
-      source = "hashicorp.com/edu/metaplane"
+      source = "registry.terraform.io/jose-yay/metaplane"
       version = "~> 0.1"
     }
   }
