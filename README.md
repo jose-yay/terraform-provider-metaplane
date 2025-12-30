@@ -30,7 +30,7 @@ terraform {
   required_providers {
     metaplane = {
       source = "registry.terraform.io/jose-yay/metaplane"
-      version = "~> 0.1"
+      version = "~> 0.2"
     }
   }
 }
@@ -125,6 +125,24 @@ Fetches an existing monitor by ID.
 ```hcl
 data "metaplane_monitor" "existing" {
   id = "01234567-89ab-cdef-0123-456789abcdef"
+}
+```
+
+### metaplane_connection
+
+Looks up a connection by name to retrieve its ID dynamically.
+
+**Full documentation**: [docs/data-sources/connection.md](docs/data-sources/connection.md)
+
+**Example**:
+```hcl
+data "metaplane_connection" "snowflake" {
+  name = "snowflake"
+}
+
+resource "metaplane_monitor" "example" {
+  connection_id = data.metaplane_connection.snowflake.id
+  # ... other configuration
 }
 ```
 
@@ -262,7 +280,9 @@ See the [examples/](examples/) directory for:
 - **Resource examples** - [examples/resources/metaplane_monitor/](examples/resources/metaplane_monitor/)
   - Minimal monitor configuration
   - Comprehensive monitor with all options
-- **Data source usage** - [examples/data-sources/metaplane_monitor/](examples/data-sources/metaplane_monitor/)
+- **Data source usage**:
+  - [metaplane_monitor](examples/data-sources/metaplane_monitor/) - Fetch monitor by ID
+  - [metaplane_connection](examples/data-sources/metaplane_connection/) - Look up connection by name
 - **Import commands** - [examples/resources/metaplane_monitor/import.sh](examples/resources/metaplane_monitor/import.sh)
 
 ## Documentation
@@ -270,7 +290,8 @@ See the [examples/](examples/) directory for:
 Full documentation is available in the [docs/](docs/) directory:
 - [Provider Configuration](docs/index.md) - Provider setup and authentication
 - [metaplane_monitor Resource](docs/resources/monitor.md) - Complete resource documentation with all attributes
-- [metaplane_monitor Data Source](docs/data-sources/monitor.md) - Data source usage and attributes
+- [metaplane_monitor Data Source](docs/data-sources/monitor.md) - Fetch monitor by ID
+- [metaplane_connection Data Source](docs/data-sources/connection.md) - Look up connection by name
 
 ## Contributing
 

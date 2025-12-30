@@ -119,6 +119,17 @@ type Monitor struct {
 	MonitorTags          []string      `json:"monitorTags"`
 }
 
+// Connection represents a Metaplane connection
+type Connection struct {
+	ID        string `json:"id"`
+	Name      string `json:"name"`
+	Type      string `json:"type"`
+	IsEnabled bool   `json:"isEnabled"`
+	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+	Status    string `json:"status"`
+}
+
 // Duration represents the time window for incremental processing
 type Duration struct {
 	Days    int `json:"days"`
@@ -310,4 +321,37 @@ func (c *MetaplaneClient) UpdateMonitor(ctx context.Context, monitorID string, r
 	})
 
 	return &monitor, nil
+}
+
+// GetConnections retrieves all connections
+func (c *MetaplaneClient) GetConnections(ctx context.Context) ([]Connection, error) {
+	tflog.Debug(ctx, "Fetching connections")
+
+	resp, err := c.doRequest(ctx, "GET", "/connections", nil)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		body, _ := io.ReadAll(resp.Body)
+		tflog.Error(ctx, "API returned non-200 status", map[string]any{
+			"status_code": resp.StatusCode,
+		})
+		return nil, fmt.Errorf("API returned status %d: %s", resp.StatusCode, string(body))
+	}
+
+	var connections []Connection
+	if err := json.NewDecoder(resp.Body).Decode(&connections); err != nil {
+		tflog.Error(ctx, "Failed to decode connections response", map[string]any{
+			"error": err.Error(),
+		})
+		return nil, fmt.Errorf("failed to decode response: %w", err)
+	}
+
+	tflog.Debug(ctx, "Successfully fetched connections", map[string]any{
+		"count": len(connections),
+	})
+
+	return connections, nil
 }

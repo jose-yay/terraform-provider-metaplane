@@ -1,4 +1,16 @@
-## 0.1.0 
+## 0.2.0 (December 29, 2025)
+
+FEATURES:
+
+**Data Sources**:
+- `metaplane_connection` - Look up connection by name to retrieve connection ID dynamically
+
+IMPROVEMENTS:
+- Added GetConnections client method to list all connections
+- Users can now reference connections by name instead of hardcoding UUIDs
+- Auto-generated documentation for new data source
+
+## 0.1.0 (December 23, 2025)
 
 ### Initial Development
 
